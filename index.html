@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ventas Clásico — Enero 2025</title>
+<style>
+  :root { --fg:#1d1b18; --muted:#6b675f; --line:#e4dfd6; --panel:#ffffff; --bg:#f6f4ef; --accent:#c96442; --err:#b3261e; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width:1100px; margin:0 auto; padding:32px 20px 48px; display:grid; gap:16px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-weight:400; font-size:30px; margin:0; }
+  h2 { font-size:16px; font-weight:600; margin:0; }
+  .take { margin:0; color:var(--muted); }
+  .take b { color:var(--fg); font-weight:600; }
+  .grid { display:grid; gap:16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .grid2 { display:grid; gap:16px; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:18px; min-width:0; }
+  .lbl { margin:0; color:var(--muted); font-size:13px; }
+  .big { margin:6px 0; font-family: Georgia, serif; font-size:28px; font-variant-numeric: tabular-nums; }
+  .delta { margin:0; font-size:13px; color:var(--muted); }
+  .note { margin:4px 0 0; color:var(--muted); font-size:13px; }
+  .chart { position:relative; min-height:200px; margin-top:10px; }
+  .empty { color:var(--muted); font-size:14px; padding:60px 0; text-align:center; }
+  table { width:100%; border-collapse:collapse; font-size:14px; margin-top:10px; }
+  th { text-align:left; font-weight:500; color:var(--muted); font-size:13px; padding:6px 8px; border-bottom:1px solid var(--line); }
+  td { padding:6px 8px; border-bottom:1px solid var(--line); font-variant-numeric: tabular-nums; }
+  th.num, td.num { text-align:right; }
+  .footer { color:var(--muted); font-size:12px; }
+  .top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+  button { font:inherit; cursor:pointer; }
+  .link { background:none; border:0; color:var(--muted); font-size:13px; text-decoration:underline; padding:0; }
+  /* login */
+  #login { max-width:380px; margin:12vh auto 0; width:100%; }
+  #login form { display:grid; gap:14px; margin-top:14px; }
+  #login label { display:grid; gap:6px; font-size:13px; color:var(--muted); }
+  #login input { font:inherit; font-size:16px; padding:10px 12px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--fg); }
+  #login input:focus { outline:2px solid var(--accent); outline-offset:1px; }
+  #login .go { background:var(--accent); color:#fff; border:0; border-radius:8px; padding:11px 14px; font-weight:600; }
+  #login .go:disabled { opacity:.6; cursor:progress; }
+  #err { margin:0; min-height:1.3em; font-size:13px; color:var(--err); }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+
+<div class="wrap" id="login">
+  <div class="card">
+    <h1>Ventas Clásico</h1>
+    <p class="note">Ingresa con tu usuario y contraseña para ver el reporte.</p>
+    <form id="f" autocomplete="on">
+      <label>Usuario
+        <input id="u" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus>
+      </label>
+      <label>Contraseña
+        <input id="p" name="password" type="password" autocomplete="current-password" required>
+      </label>
+      <p id="err" role="alert"></p>
+      <button class="go" id="go" type="submit">Entrar</button>
+    </form>
+  </div>
+</div>
+
+<div class="wrap" id="app" hidden>
+  <div class="top">
+    <div>
+      <h1>Ventas Clásico</h1>
+      <p class="take">En <b>enero de 2025</b> la venta fue <b id="t_val">—</b>.</p>
+    </div>
+    <button class="link" id="salir" type="button">Cerrar sesión</button>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <p class="lbl">Venta de enero</p>
+      <p class="big" id="k1">—</p>
+      <p class="delta">enero 2025</p>
+    </div>
+    <div class="card">
+      <p class="lbl">Acumulado a enero</p>
+      <p class="big" id="k2">—</p>
+      <p class="delta">enero 2025</p>
+    </div>
+    <div class="card">
+      <p class="lbl">Último día con venta</p>
+      <p class="big" id="k3">—</p>
+      <p class="delta" id="k3f">—</p>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>Venta diaria de enero</h2>
+      <p class="note">Soles por día de facturación.</p>
+      <div class="chart" id="c_diaria"></div>
+    </div>
+    <div class="card">
+      <h2>Por categoría</h2>
+      <p class="note">Venta de enero 2025.</p>
+      <table>
+        <thead><tr><th>Categoría</th><th class="num">Enero 2025</th></tr></thead>
+        <tbody id="t_cat"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <p class="footer">Archivo generado a partir del dashboard. Solo contiene datos de enero de 2025.</p>
+</div>
+
+<!-- Datos cifrados (AES-256-GCM, clave derivada con PBKDF2). Sin la clave no se pueden leer. -->
+<script id="payload" type="application/json">{"v":1,"iter":600000,"salt":"DMUbpcY17OEn1D+rAS+jfQ==","iv":"Ijd4u8vEeFWKkFOy","ct":"oqo7bxFQamKujfK0Yk3st2pS5FDS9NIlIcdVCIiiNjhWCn0b0+cqUawqUthqFYJ8SNsAYMMezcrV7M6VTse60JouQeUGM1oDwJKxLzrlw3qtLEi+EIpXH/hVINiTc6YafFBSk7X9jV0y/1YCwzxxK52s+xETvj0t633r6NtGypKa6HhprhZjpUKhGpPMmdHGLzMyjhrf2rwtpuJNQzQxnty21peQL0FkaVFYupVE0bh+CK2u5voEGaQWRl9uTCQHNurda4B7qi1VKMvZbowabsNakA=="}</script>
+
+<script>
+const P = JSON.parse(document.getElementById("payload").textContent);
+const $ = id => document.getElementById(id);
+const b64d = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const fmtS = v => "S/ " + Math.round(v).toLocaleString("es-PE");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+async function abrir(usuario, clave) {
+  const enc = new TextEncoder();
+  const base = await crypto.subtle.importKey("raw", enc.encode(usuario.trim().toLowerCase() + ":" + clave), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey(
+    { name: "PBKDF2", salt: b64d(P.salt), iterations: P.iter, hash: "SHA-256" },
+    base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64d(P.iv) }, key, b64d(P.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+
+function render(D) {
+  const M = D.mensual, DIA = D.diaria || [], CAT = D.categoria || [];
+  $("t_val").textContent = fmtS(M.soles);
+  $("k1").textContent = fmtS(M.soles);
+  $("k2").textContent = fmtS(M.soles);
+
+  if (DIA.length) {
+    const r = DIA.reduce((p, q) => (q.f > p.f ? q : p));
+    $("k3").textContent = fmtS(r.soles);
+    $("k3f").textContent = r.f;
+  } else {
+    $("k3").textContent = "—";
+    $("k3f").textContent = "Sin datos diarios de enero 2025";
+  }
+  if (!DIA.length) $("c_diaria").innerHTML = '<div class="empty">Sin datos diarios de enero 2025</div>';
+
+  const rows = [...CAT].sort((p, q) => q.soles - p.soles);
+  $("t_cat").innerHTML = rows.map(o =>
+    `<tr><td>${esc(o.cat)}</td><td class="num">${fmtS(o.soles)}</td></tr>`).join("");
+}
+
+$("f").addEventListener("submit", async e => {
+  e.preventDefault();
+  const go = $("go"), err = $("err");
+  err.textContent = "";
+  go.disabled = true; go.textContent = "Verificando…";
+  try {
+    const D = await abrir($("u").value, $("p").value);
+    render(D);
+    $("login").hidden = true;
+    $("app").hidden = false;
+    $("p").value = "";
+  } catch (_) {
+    err.textContent = "Usuario o contraseña incorrectos.";
+    $("p").select();
+  } finally {
+    go.disabled = false; go.textContent = "Entrar";
+  }
+});
+
+$("salir").addEventListener("click", () => location.reload());
+</script>
+</body>
+</html>
